@@ -1,65 +1,105 @@
-import Image from "next/image";
+// Step 1: Create project
+// npx create-next-app@latest vagbhata-ayurveda
+// cd vagbhata-ayurveda
+// npm install
+// npm run dev
+
+// Install fonts (Next.js built-in)
+
+import { Playfair_Display, Poppins } from 'next/font/google';
+
+const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400','600','700'] });
+const poppins = Poppins({ subsets: ['latin'], weight: ['300','400','500'] });
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main style={{background:'#f8f6f1'}}>
+      {/* HEADER */}
+      <header style={{background:'#1b5e20', color:'#fff', padding:'10px 40px', display:'flex', justifyContent:'space-between'}}>
+        <span>Ancient Wisdom. Modern Living.</span>
+        <span>admin@vagbhataayurveda.com</span>
+      </header>
+
+      {/* NAVBAR */}
+      <nav style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'20px 40px', background:'#fff'}}>
+        <h2 className={playfair.className} style={{color:'#020c03'}}>Vagbhata Ayurveda</h2>
+        <div style={{display:'flex', gap:'25px'}} className={poppins.className}>
+          <a href="#">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button style={{background:'#2e7d32', color:'#fff', padding:'10px 18px', border:'none', borderRadius:'6px'}}>Book Consultation</button>
+      </nav>
+
+      {/* HERO SECTION */}
+      <section style={{display:'flex', alignItems:'center', padding:'60px 40px', gap:'40px'}}>
+        <div style={{flex:1}}>
+          <p className={poppins.className} style={{color:'#2e7d32'}}>WELCOME TO</p>
+          <h1 className={playfair.className} style={{fontSize:'3rem', color:'#1b5e20'}}>
+            Vagbhata Ayurveda
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <h2 className={playfair.className} style={{fontSize:'2rem', color:'#8d6e63'}}>
+            Ancient Wisdom for Modern Living
+          </h2>
+          <p className={poppins.className} style={{marginTop:'15px', color:'#555'}}>
+            Experience natural healing, holistic wellness, and personalized care for a balanced life.
           </p>
+
+          <div style={{marginTop:'25px', display:'flex', gap:'15px'}}>
+            <button style={{background:'#2e7d32', color:'#fff', padding:'12px 20px', border:'none', borderRadius:'6px'}}>
+              Explore Services
+            </button>
+            <button style={{border:'1px solid #2e7d32', padding:'12px 20px', borderRadius:'6px'}}>
+              Learn More
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div style={{flex:1}}>
+          <img
+  src="/Ayurvedic-header.jpg"
+  alt="Ayurveda"
+  style={{width:'100%', borderRadius:'12px'}}
+/>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" style={{padding:'60px 40px', textAlign:'center'}}>
+        <h2 className={playfair.className} style={{fontSize:'2.5rem', color:'#1b5e20'}}>
+          Healing the Root, Not Just the Symptoms
+        </h2>
+        <p className={poppins.className} style={{marginTop:'15px', color:'#555', maxWidth:'700px', marginInline:'auto'}}>
+          At Vagbhata Ayurveda, we believe true wellness comes from balance in body, mind, and spirit.
+        </p>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" style={{padding:'60px 40px'}}>
+        <h2 className={playfair.className} style={{textAlign:'center', fontSize:'2rem', color:'#1b5e20'}}>
+          Our Services
+        </h2>
+        <div style={{display:'flex', gap:'20px', marginTop:'30px', justifyContent:'center'}}>
+          {['Consultation','Herbal Treatment','Lifestyle Guidance'].map((s, i) => (
+            <div key={i} style={{background:'#fff', padding:'20px', borderRadius:'10px', width:'250px', textAlign:'center'}}>
+              <h3 className={playfair.className}>{s}</h3>
+              <p className={poppins.className} style={{color:'#555'}}>Personalized Ayurvedic solutions.</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" style={{padding:'60px 40px', textAlign:'center'}}>
+        <h2 className={playfair.className} style={{fontSize:'2rem', color:'#1b5e20'}}>Contact Us</h2>
+        <p className={poppins.className}>Email: admin@vagbhataayurveda.com</p>
+      </section>
+
+      {/* FOOTER */}
+      <footer style={{background:'#1b5e20', color:'#fff', padding:'20px', textAlign:'center'}}>
+        <p>© 2026 Vagbhata Ayurveda</p>
+      </footer>
+    </main>
   );
 }
